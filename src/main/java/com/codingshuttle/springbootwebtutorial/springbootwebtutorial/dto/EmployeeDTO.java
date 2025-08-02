@@ -1,10 +1,13 @@
 package com.codingshuttle.springbootwebtutorial.springbootwebtutorial.dto;
 
+import lombok.Setter;
+
 import java.time.LocalDate;
 
 public class EmployeeDTO {
     private Long id;
 
+    @Setter
     private String name;
 
     private String email;
@@ -56,10 +59,6 @@ public class EmployeeDTO {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public void setEmail(String email) {
