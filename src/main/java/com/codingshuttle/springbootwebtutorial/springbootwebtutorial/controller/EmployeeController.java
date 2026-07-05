@@ -4,6 +4,7 @@ package com.codingshuttle.springbootwebtutorial.springbootwebtutorial.controller
 import com.codingshuttle.springbootwebtutorial.springbootwebtutorial.dto.EmployeeDTO;
 import com.codingshuttle.springbootwebtutorial.springbootwebtutorial.entities.EmployeeEntitiy;
 import com.codingshuttle.springbootwebtutorial.springbootwebtutorial.repository.EmployeeRepository;
+import com.codingshuttle.springbootwebtutorial.springbootwebtutorial.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -15,11 +16,14 @@ public class EmployeeController {
 
 
 
-    private final EmployeeRepository employeeRepository;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    private final EmployeeService employeeService;
+
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
+
+
 
 
 
@@ -36,8 +40,8 @@ public class EmployeeController {
 //    }
 
     @GetMapping(path = "/{employeeId}")
-    public EmployeeEntitiy getEmployeeById(@PathVariable(name = "employeeId") Long id){
-        return employeeRepository.findById(id).orElse(null);
+    public EmployeeDTO getEmployeeById(@PathVariable(name = "employeeId") Long id){
+        return employeeService.getEmployeeById(id);
     }
 
 
@@ -49,10 +53,11 @@ public class EmployeeController {
 
 
     @GetMapping
-    public List<EmployeeEntitiy> getAllEmployees(@RequestParam(required = false,name = "inputAge") Integer age
+    public List<EmployeeDTO> getAllEmployees(@RequestParam(required = false,name = "inputAge") Integer age
             , @RequestParam(required = false) String sortBy){
-        return employeeRepository.findAll();
+        return employeeService.getAllEmployee();
     }
+
 //    @PostMapping
 //    public String createNewEmployee(){
 //        return "Hello From POST";
@@ -69,9 +74,9 @@ public class EmployeeController {
 //    }
 
     @PostMapping
-    public EmployeeEntitiy createNewEmployee(@RequestBody EmployeeEntitiy inputEmployee){
+    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee){
 
-        return employeeRepository.save(inputEmployee) ;
+        return employeeService.createNewEmployee(inputEmployee) ;
     }
 
 
